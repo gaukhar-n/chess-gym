@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess Gym</title>
+<meta name="description" content="Tiny daily workouts for your chess tactics: easy, medium and hard checkmate puzzles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <h1 class="mark"><span class="mark-dot" aria-hidden="true"></span>chess gym</h1>
+    <p class="streak" id="streak" title="Puzzles solved in a row without help">streak <b id="streak-n">0</b></p>
+  </header>
+
+  <nav class="levels" id="levels" aria-label="Difficulty">
+    <button type="button" id="lv-easy" data-level="easy"><span>easy</span><small>mate in 1</small></button>
+    <button type="button" id="lv-medium" data-level="medium"><span>medium</span><small>mate in 2</small></button>
+    <button type="button" id="lv-hard" data-level="hard"><span>hard</span><small>mate in 3</small></button>
+  </nav>
+
+  <div class="reps" id="reps" aria-label="Puzzles in this level"></div>
+
+  <section class="stage">
+    <div class="puzzle-head">
+      <h2 id="p-name">Back rank</h2>
+      <span class="p-count" id="p-count">1 / 13</span>
+    </div>
+    <div class="board-wrap">
+      <div class="board" id="board" role="grid" aria-label="Chess board"></div>
+    </div>
+
+    <div class="coach" aria-live="polite">
+      <svg class="buddy" id="buddy" viewBox="0 0 100 100" aria-hidden="true">
+        <ellipse cx="50" cy="90" rx="26" ry="5" class="buddy-shadow"/>
+        <path class="buddy-body" d="M30 86 Q32 60 44 54 A17 17 0 1 1 56 54 Q68 60 70 86 Z"/>
+        <g class="eyes-open"><circle cx="43" cy="40" r="3.2"/><circle cx="57" cy="40" r="3.2"/></g>
+        <g class="eyes-happy"><path d="M39 41 Q43 36 47 41"/><path d="M53 41 Q57 36 61 41"/></g>
+        <g class="eyes-oops"><path d="M40 37 L46 43 M46 37 L40 43"/><path d="M54 37 L60 43 M60 37 L54 43"/></g>
+        <circle cx="37" cy="47" r="3.4" class="blush"/><circle cx="63" cy="47" r="3.4" class="blush"/>
+      </svg>
+      <p class="say" id="say">White to move. Find mate in 1.</p>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="btn-prev" class="ghost" aria-label="Previous puzzle">&larr;</button>
+      <button type="button" id="btn-hint" class="ghost">hint</button>
+      <button type="button" id="btn-retry" class="ghost">retry</button>
+      <button type="button" id="btn-show" class="ghost">show</button>
+      <button type="button" id="btn-next" class="primary">next &rarr;</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Tap a piece, then a square. Keys: <kbd>&larr;</kbd> <kbd>&rarr;</kbd> switch puzzles, <kbd>h</kbd> hint.</p>
+  </footer>
+</main>
+
+<script src="vendor/chess.js"></script>
+<script src="puzzles.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
